@@ -6,6 +6,12 @@ expenses and budgets alongside the portfolio.
 
 Portfolio project for IU International University of Applied Sciences.
 
+**Live app:** https://wealthwise-g93o.onrender.com (free hosting plan: the first visit after a quiet period
+can take up to a minute to load).
+
+Project records: [CHANGE_LOG.md](CHANGE_LOG.md) lists the change requests made after Phase 1, and
+[TESTING.md](TESTING.md) describes the automated suites and the manual test cases TC-01 to TC-06.
+
 ## Features
 
 - **Accounts.** Users register and log in with email and password (bcrypt). Sessions use an HttpOnly JWT
@@ -104,7 +110,8 @@ npm run lint && npm run build        # oxlint, type check and production build
 
 Some checks are opt-in. Live API checks run only when `RUN_LIVE_UPSTOX=1` or `RUN_LIVE_FRANKFURTER=1` is
 set. Performance timings run with `RUN_PERFORMANCE=1 .venv/bin/pytest -m performance -s
-tests/test_performance.py`.
+tests/test_performance.py`. [TESTING.md](TESTING.md) has the full list, the latest results and the manual
+test cases.
 
 ## Docker and deployment
 
@@ -119,7 +126,8 @@ docker compose down                  # add -v to delete the local database
 `render.yaml` deploys the same image to Render, together with a PostgreSQL database in Frankfurt. Render
 generates `JWT_SECRET`, `UPSTOX_ANALYTICS_TOKEN` is entered in the Render dashboard, and no secret is
 stored in the repository. On the free plan the service sleeps after 15 minutes without traffic, so the
-first request afterwards can take up to a minute.
+first request afterwards can take up to a minute. The deployed app runs at
+https://wealthwise-g93o.onrender.com.
 
 ## Key design decisions
 
